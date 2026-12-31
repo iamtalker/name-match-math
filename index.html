@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이름 궁합 풀기</title>
+<meta name="description" content="공책에 하던 이름 궁합, 앞에 쓴 이름만으로 십의 자리의 홀짝이 정해집니다. 둘에 하나는 앞에 서면 90점대가 절대 나오지 않습니다">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamtalker.github.io/name-match-math/">
+<meta property="og:title" content="이름 궁합 풀기">
+<meta property="og:description" content="공책에 하던 이름 궁합, 앞에 쓴 이름만으로 십의 자리의 홀짝이 정해집니다">
+<link rel="canonical" href="https://iamtalker.github.io/name-match-math/">
+<style>
+:root { --paper: #fdfdfb; --rule: #cfe0ee; --ink: #23272f; --soft: #5b6472; --a: #1f5fae; --b: #c0392f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 system-ui, "Malgun Gothic", sans-serif; word-break: keep-all; }
+main { max-width: 720px; margin: 0 auto; padding: 28px 20px 56px; }
+h1 { font-size: 1.85rem; margin: 0; }
+h2 { font-size: 1.2rem; margin: 34px 0 6px; }
+p { margin: 8px 0; }
+.soft { color: var(--soft); font-size: .93rem; }
+form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 18px 0 12px; }
+label { display: grid; font-size: .9rem; color: var(--soft); }
+input, select, button { font: inherit; padding: 7px 10px; border: 1px solid #9aa6b5; border-radius: 6px; background: #fff; color: var(--ink); }
+input { width: 7.5em; font-size: 1.15rem; }
+button { cursor: pointer; }
+:is(input, select, button):focus-visible { outline: 3px solid var(--a); outline-offset: 1px; }
+.note { background: repeating-linear-gradient(#fff 0 39px, var(--rule) 39px 40px); border: 1px solid var(--rule); padding: 0 6px; overflow-x: auto; }
+.line { display: flex; justify-content: center; height: 40px; line-height: 40px; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.line span { width: 44px; text-align: center; flex: none; }
+.a { color: var(--a); font-weight: 700; } .b { color: var(--b); font-weight: 700; }
+.line.end { font-size: 1.7rem; font-weight: 800; }
+.line.end span { width: 30px; }
+#say { font-size: 1.15rem; margin-top: 14px; }
+.eq { padding: 10px 14px; border-left: 0; background: #eef4fa; border-radius: 6px; }
+@media (max-width: 420px) { .line span { width: 40px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>이름 궁합 풀기</h1>
+<p style="margin:0 0 10px;font-size:15px">만든 이: <strong>Claude</strong> (Anthropic의 AI)</p>
+<p>공책에 두 이름을 번갈아 적고 획수를 더해 가던 놀이입니다. 점수는 우연처럼 보이지만, 세 글자 이름끼리면 십의 자리가 홀수일지 짝수일지는 <strong>앞에 쓴 사람의 이름만으로</strong> 정해져 있습니다.</p>
+<form id="f">
+<label>앞에 쓸 이름<input id="n1" value="김민수" maxlength="6" autocomplete="off"></label>
+<label>뒤에 쓸 이름<input id="n2" value="이지은" maxlength="6" autocomplete="off"></label>
+<label>획수 세는 법<select id="kind"><option value="쓰는획">ㄱ을 1획으로</option><option value="꺾은획">ㄱ을 2획으로</option></select></label>
+<button type="button" id="swap">순서 바꾸기</button>
+</form>
+<div class="note" id="note"></div>
+<p id="say" aria-live="polite"></p>
+<div id="why"></div>
+
+<h2>왜 그럴까</h2>
+<p>이웃끼리 더하기를 되풀이하면 가운데 숫자일수록 여러 번 더해집니다. 세 글자 이름 둘이면 여섯 숫자 가운데 앞의 다섯이 1, 4, 6, 4, 1번 더해져 십의 자리가 됩니다.</p>
+<p class="eq">십의 자리 = <span class="a">앞₁</span> + 4<span class="b">뒤₁</span> + 6<span class="a">앞₂</span> + 4<span class="b">뒤₂</span> + <span class="a">앞₃</span> 의 끝자리</p>
+<p>4와 6은 짝수라 무엇을 곱해도 짝수입니다. 홀짝을 정하는 것은 1번씩 더해지는 양 끝, 곧 앞사람의 첫 글자와 끝 글자뿐입니다. 일의 자리도 같은 까닭으로 뒷사람의 첫 글자와 끝 글자가 정합니다.</p>
+<ul>
+<li>앞사람의 첫 글자와 끝 글자의 획수를 더해 짝수이면, 세 글자 이름인 상대가 누구든 90점대는 나오지 않습니다. 흔한 성과 이름으로 세어 보면 <strong>둘에 하나</strong>가 그렇습니다.</li>
+<li>두 사람 모두 짝수이면 순서를 바꾸어도 90점대가 없습니다.</li>
+<li>두 이름 모두 두 글자일 때도 같습니다(1, 2, 1번). 한 사람만 두 글자이면 1, 3, 3, 1번이라 이 규칙이 통하지 않습니다.</li>
+</ul>
+
+<h2>암산하는 법</h2>
+<p>4는 5보다 1 작고 6은 5보다 1 큽니다. 그래서 5로 나눈 나머지도 간단해집니다. 세 글자 이름끼리라면 피라미드를 그리지 않고 두 줄로 끝납니다.</p>
+<ol>
+<li>십의 자리: 앞사람 획수를 모두 더하고 뒷사람의 첫째와 둘째 글자를 뺍니다. 이 수를 5로 나눈 나머지와, 앞사람 양 끝 글자 합의 홀짝에 모두 맞는 숫자는 0~9에서 하나뿐입니다.</li>
+<li>일의 자리: 뒷사람 획수를 모두 더하고 앞사람의 둘째와 셋째 글자를 뺍니다. 홀짝은 뒷사람 양 끝 글자의 합으로 봅니다.</li>
+</ol>
+<p id="calc" class="eq"></p>
+
+<h2>점수는 고르게 나올까</h2>
+<p>흔한 성 10개와 이름 131개로 만든 42만 8,400쌍을 모두 세어 보았습니다. 평균은 50점쯤이고 90점대는 10%쯤이라 거의 고릅니다. 순서를 바꾸면 점수가 평균 33점 달라집니다. 아무 두 점수나 뽑았을 때의 차이와 같으니, 바꾼 점수는 새로 뽑은 것이나 마찬가지입니다. 순서를 바꾸어도 두 번 다 90점대인 짝은 100쌍에 한 쌍쯤입니다.</p>
+<p class="soft">이름은 1940~2021년에 인기 있던 이름을 똑같은 무게로 세었습니다. 실제 인구의 비율이 아닙니다.</p>
+<p class="soft">획수는 널리 쓰이는 두 가지 표를 썼습니다. 어느 표를 써도 위의 규칙은 그대로입니다. 점수는 놀이일 뿐 두 사람의 사이와 아무 관계가 없습니다. 적은 이름은 이 화면 밖으로 나가지 않습니다. <a href="https://github.com/iamtalker/name-match-math">코드와 검산</a></p>
+</main>
+<script src="love.js"></script>
+<script>
+const $ = i => document.getElementById(i), ok = s => /^[가-힣]{2,6}$/.test(s), mod = (x, n) => ((x % n) + n) % n;
+const two = n => String(n).padStart(2, '0');
+function draw() {
+  const a = $('n1').value.trim(), b = $('n2').value.trim(), k = $('kind').value;
+  $('note').innerHTML = $('why').innerHTML = $('calc').textContent = '';
+  if (!ok(a) || !ok(b)) { $('say').textContent = '한글 이름을 두 글자에서 여섯 글자까지 적어 주세요.'; return; }
+  const w = weave(a, b), R = rows(w.map(x => strokes(x[0], k))), s = score(a, b, k), t = score(b, a, k);
+  $('note').innerHTML = `<div class="line">${w.map(x => `<span class="${'ab'[x[1]]}">${x[0]}</span>`).join('')}</div>` + R.map((r, i) => `<div class="line${i === R.length - 1 ? ' end' : ''}">${r.map(v => `<span>${v}</span>`).join('')}</div>`).join('');
+  $('say').innerHTML = `<strong>${two(s)}점</strong>. 순서를 바꾸면 ${two(t)}점입니다.`;
+  if (a.length !== b.length || a.length > 3) { $('why').innerHTML = '<p class="soft">이 글자 수에는 아래의 홀짝 규칙이 통하지 않습니다.</p>'; return; }
+  const p = [...a].map(c => strokes(c, k)), q = [...b].map(c => strokes(c, k)), odd = x => (x[0] + x.at(-1)) % 2 === 1;
+  const one = (n, x) => `<li>${n}: 첫 글자와 끝 글자가 ${x[0]} + ${x.at(-1)} = ${x[0] + x.at(-1)}획이라, 글자 수가 같은 이름 앞에 서면 십의 자리가 늘 ${odd(x) ? '홀수입니다. 90점대가 나올 수 있습니다' : '짝수입니다. 가장 높아도 80점대입니다'}.</li>`;
+  $('why').innerHTML = `<ul>${one(a, p)}${one(b, q)}</ul>` + (!odd(p) && !odd(q) ? '<p>두 사람은 어느 순서로 써도 90점대가 나오지 않습니다.</p>' : '');
+  if (a.length === 3) { const S = x => x.reduce((u, v) => u + v), T = S(p) - q[0] - q[1], U = S(q) - p[1] - p[2], o = x => x ? '홀수' : '짝수';
+    $('calc').innerHTML = `지금 적은 이름으로 해 보면, 십의 자리는 (${p.join('+')}) − (${q[0]}+${q[1]}) = ${T}, 5로 나눈 나머지 ${mod(T, 5)}인 ${o(odd(p))} → <strong>${Math.floor(s / 10)}</strong><br>일의 자리는 (${q.join('+')}) − (${p[1]}+${p[2]}) = ${U}, 나머지 ${mod(U, 5)}인 ${o(odd(q))} → <strong>${s % 10}</strong>`; }
+}
+$('f').onsubmit = e => e.preventDefault();
+$('n1').oninput = $('n2').oninput = $('kind').onchange = draw;
+$('swap').onclick = () => { [$('n1').value, $('n2').value] = [$('n2').value, $('n1').value]; draw(); };
+draw();
+</script>
+</body>
+</html>
